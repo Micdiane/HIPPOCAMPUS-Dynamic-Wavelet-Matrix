@@ -1,0 +1,18 @@
+[project]
+name = "hippocampus-dynamic-wavelet-matrix"
+version = "0.1.0"
+description = "Hippocampus-style contextual memory module backed by a Rust Dynamic Wavelet Matrix."
+requires-python = ">=3.11"
+dependencies = [
+    "tiktoken>=0.7.0",
+]
+
+[dependency-groups]
+dev = [
+    "maturin>=1.8",
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]

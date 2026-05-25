@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+rust/target/
+rust/dist/
+*.so
+*.dylib
+*.pyd
+
+iter_workspace_log.jsonl
+*.memory.json
