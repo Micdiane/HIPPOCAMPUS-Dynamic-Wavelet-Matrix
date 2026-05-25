@@ -5,8 +5,10 @@ backed by a Rust Dynamic Wavelet Matrix.
 
 Implemented pieces:
 
-- Content DWM for lossless token-id storage and reconstruction.
-- Signature DWM for binary semantic signatures.
+- A co-indexed DWM whose high bit-planes store binary signatures and whose low
+  bit-planes store token IDs.
+- Lossless token-id reconstruction from the same co-indexed matrix used for
+  signature search.
 - Dynamic bitvectors backed by bit-packed blocks and Fenwick prefix indexes for
   rank/select acceleration.
 - Random Indexing signature generation.
@@ -20,8 +22,7 @@ Implemented pieces:
 
 The implementation requires the local `hippocampus_rs` Rust extension. Python
 handles tokenization and metadata orchestration; Rust owns Random Indexing,
-Content DWM, Signature DWM, Hamming-ball search, span validation, and candidate
-ranking.
+the co-indexed DWM, Hamming-ball search, span validation, and candidate ranking.
 
 ## Run
 

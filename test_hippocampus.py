@@ -50,6 +50,7 @@ def test_rust_append_many_preserves_dwm_queries() -> None:
         ]
     )
 
+    assert index.uses_coindexed_dwm()
     assert [(entry.memory_id, entry.start, entry.end) for entry in entries] == [
         ("a", 0, 4),
         ("b", 4, 7),

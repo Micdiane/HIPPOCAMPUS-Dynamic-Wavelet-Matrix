@@ -2,8 +2,8 @@
 
 The module implements the paper's two-stream design:
 
-* Content DWM: lossless token-id stream for exact reconstruction.
-* Signature DWM: compact binary signatures for semantic candidate search.
+* Co-indexed DWM: signature bit-planes and token-id bit-planes in one matrix.
+* Lossless reconstruction and Hamming-ball candidate search over that matrix.
 
 This implementation requires the local ``hippocampus_rs`` Rust extension.
 """
@@ -30,7 +30,7 @@ TokenExtractor = Callable[[str], Sequence[str]]
 
 @dataclass(slots=True)
 class MemoryEntry:
-    """Metadata block pointing into both DWM streams."""
+    """Metadata block pointing into the co-indexed DWM stream."""
 
     memory_id: str
     start: int
@@ -171,7 +171,7 @@ class RandomIndexingSignature:
 
 
 class HippocampusMemory:
-    """Contextual memory with Content DWM and Signature DWM."""
+    """Contextual memory backed by a co-indexed Rust DWM."""
 
     def __init__(
         self,
